@@ -8,3 +8,4 @@ coverage/
 *.sqlite*
 *.key
 secrets
+briefing/False-Green.html

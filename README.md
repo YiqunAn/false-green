@@ -29,6 +29,20 @@ Of 20,647 simulated policies, 19,886 produced verified tests (645 after
 revision), 732 remained unresolved and 29 had a failed Analyst call.
 The runner never merged or edited a test. These are synthetic fault scenarios.
 
+After the run, Tirion drafted [a regression test](test/exact-fit.test.js)
+from event 65107. The initial draft missed the negative control. The
+reviewed revision tests the fixture, independent oracle and strict deadline.
+Try it with `node --test test/exact-fit.test.js`.
+
+### Explore every task
+
+Run `node briefing/build.mjs` and open `briefing/False-Green.html` in a
+modern browser. This post-run viewer embeds the complete log for offline
+review. Select **Verified after revision**, **Unresolved** or **Errors**,
+then choose **Raw events** to inspect the decisions behind a count.
+The [original morning report](evidence/overnight-1223-010600/index.html)
+is preserved separately, byte for byte.
+
 ## Try it without a model
 
 Use a fresh checkout with **Node 24.13.1 or newer**. The first two commands
@@ -120,6 +134,27 @@ starting with the first, the Analyst requests its plan through Tirion in
 offline ask mode. Other calls use the same local model via Ollama's structured
 JSON endpoint. Every request records the route and its actual outcome.
 There is no hosted fallback. Only proceed after inspecting the pilot.
+
+### Pull the plug on a live worker
+
+With the same local setup, run a **separate** four-task pilot.
+
+```sh
+node scripts/recover-shift.js --tirion
+```
+
+The [harness](scripts/recover-shift.js) starts the same shift worker under
+a fresh ID. It kills only its own child during the second Engineer request
+and checks that the new process reuses the first task and the second
+Analyst reply. An in-flight request without a recorded answer stays
+unresolved. The test fails if any request is duplicated. Without Tirion,
+omit the flag to try the direct Ollama route.
+
+[Recorded output](evidence/recovery.txt) · [Pilot event stream](evidence/recovery.jsonl).
+Look for the cache hit at event 15 referencing event 11 and a manual
+review at event 16. No time from this pilot counts toward the shift.
+
+### Start a new shift
 
 ```sh
 node src/shift.js --id my-shift --overnight --tirion

@@ -1,0 +1,14 @@
+Local qwen3.5:9b  |  recover-dcf592ed-485e-42f3-8cda-a1d74c67de53
+START  PID 54496  src/shift.js --pilot 4
+#4  policy-00000  tirion-ollama Analyst chose hintClipped
+#8  policy-00000  verified
+#11  policy-00001  ollama Analyst chose deadline
+#12  policy-00001  Engineer pending. SIGKILL sent.
+EXIT  PID 54496  SIGKILL  |  1.5s demo pause
+RESUME  PID 2088  src/shift.js --pilot 4
+#15  policy-00001  Analyst cache hit from #11
+#16  policy-00001  Unknown call held for review
+#23  policy-00002  verified
+#30  policy-00003  verified
+PASS  4 tasks closed once. No duplicate model requests.
+3 verified, 0 unresolved, 1 held for manual review.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>False Green · Morning report</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header>
+  <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#143d2d"/>
+  <path d="M7 18l6 6L26 11" fill="none" stroke="#dcfa75" stroke-width="4" stroke-linecap="round"/></svg>
+  <strong>False Green</strong><span>Night Shift</span>
+  <button id="details" type="button" disabled>Run details</button>
+  <button id="download" type="button" disabled>Save log
+    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+  </button>
+</header>
+<main>
+  <div class="title">
+    <div><h1>Morning report</h1>
+    <p id="caption">Checking the overnight log on this device…</p></div>
+    <div class="clock"><strong id="elapsed"></strong><span id="when"></span></div>
+  </div>
+  <noscript>This offline report needs JavaScript and a modern browser with gzip support.</noscript>
+  <div id="workspace" hidden>
+    <nav id="filters" aria-label="Filter tasks by result"></nav>
+    <section class="sheet">
+      <aside aria-label="Task selection">
+        <div class="find">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="m12 12 5 5"/></svg>
+          <input id="search" type="search" aria-label="Find task by ID" placeholder="Find task ID" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="pager">
+          <span id="range" aria-live="polite"></span>
+          <button id="back" title="Previous page" aria-label="Previous page">‹</button>
+          <button id="forward" title="Next page" aria-label="Next page">›</button>
+        </div>
+        <div id="tasks"></div>
+      </aside>
+      <article id="case" aria-live="polite" aria-label="Task evidence"></article>
+    </section>
+    <footer><p id="calls"></p><p>Post-run review of simulated retry policies. Each proposed test needs human review.</p></footer>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close">Close</button></div>
+  <div id="content"></div>
+</dialog>
+<script id="data" type="application/json">/*SUMMARY*/</script>
+<script id="archive" type="application/octet-stream">/*LOG*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
