@@ -1,0 +1,19 @@
+{
+  "name": "false-green",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.13.1" },
+  "scripts": {
+    "test": "node --test",
+    "night": "node src/night.js",
+    "crash": "node scripts/pull-plug.js",
+    "scan": "node src/cli.js",
+    "report": "node src/cli.js --report-only"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "acorn": "8.15.0"
+  }
+}

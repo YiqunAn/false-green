@@ -1,0 +1,10 @@
+node_modules/
+.tirion/
+.omega/
+.env*
+.work/
+runs/
+coverage/
+*.sqlite*
+*.key
+secrets

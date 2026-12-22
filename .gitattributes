@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.sqlite binary
+*.gz binary
+# Preserve every byte of this input to the recorded shift fingerprint.
+src/ledger.js -text

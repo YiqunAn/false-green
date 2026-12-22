@@ -1,0 +1,24 @@
+[
+  {
+    "file": "samples/retry.js",
+    "exportName": "retryEligible",
+    "contract": "Arguments are integers from 0 through 1000000. attempt is the retry ordinal (0 is the initial execution). A retry is eligible exactly when attempt is positive and no greater than retryLimit, inclusively. retryLimit is the number of permitted retries; 0 permits none.",
+    "cases": [
+      { "args": [0, 3], "expected": false },
+      { "args": [1, 3], "expected": true },
+      { "args": [2, 3], "expected": true },
+      { "args": [4, 3], "expected": false }
+    ]
+  },
+  {
+    "file": "samples/delay.js",
+    "exportName": "retryDelay",
+    "contract": "Arguments are integers from 0 through 1000000. Return the delay in milliseconds for retry ordinal attempt: attempt times baseDelay, capped inclusively at delayCap. Ordinal 0 has zero delay, and a zero cap always yields zero. All products are exactly representable safe integers.",
+    "cases": [
+      { "args": [0, 100, 500], "expected": 0 },
+      { "args": [1, 100, 500], "expected": 100 },
+      { "args": [2, 100, 500], "expected": 200 },
+      { "args": [8, 100, 500], "expected": 500 }
+    ]
+  }
+]
