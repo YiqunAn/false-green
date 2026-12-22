@@ -1,0 +1,127 @@
+[
+  {
+    "task": "plan-first",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "start": "2026-12-22T02:27:47.272Z",
+    "end": "2026-12-22T02:27:57.717Z",
+    "exit": 0
+  },
+  {
+    "task": "core-first",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:29:01.226Z",
+    "end": "2026-12-22T02:30:43.127Z",
+    "exit": 0
+  },
+  {
+    "task": "team-first",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:31:08.331Z",
+    "end": "2026-12-22T02:32:51.625Z",
+    "exit": 0
+  },
+  {
+    "task": "ledger-first",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:32:17.389Z",
+    "end": "2026-12-22T02:35:27.000Z",
+    "exit": 0
+  },
+  {
+    "task": "crew-correct",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:33:39.808Z",
+    "end": "2026-12-22T02:35:11.889Z",
+    "exit": 0
+  },
+  {
+    "task": "report-first",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:34:07.314Z",
+    "end": "2026-12-22T02:36:56.010Z",
+    "exit": 0
+  },
+  {
+    "task": "ledger-correct",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:39:35.109Z",
+    "end": "2026-12-22T02:41:22.095Z",
+    "exit": 0
+  },
+  {
+    "task": "report-polish",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:42:21.435Z",
+    "end": "2026-12-22T02:45:21.558Z",
+    "exit": 0
+  },
+  {
+    "task": "pull-plug",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:44:14.741Z",
+    "end": "2026-12-22T02:46:25.815Z",
+    "exit": 0
+  },
+  {
+    "task": "sweep-engine",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:45:20.552Z",
+    "end": "2026-12-22T02:46:52.664Z",
+    "exit": 0
+  },
+  {
+    "task": "night-runner",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:46:01.221Z",
+    "end": "2026-12-22T02:48:19.300Z",
+    "exit": 0
+  },
+  {
+    "task": "night-harden",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:48:57.847Z",
+    "end": "2026-12-22T02:51:02.979Z",
+    "exit": 0
+  },
+  {
+    "task": "night-report",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:50:53.509Z",
+    "end": "2026-12-22T02:52:25.599Z",
+    "exit": 0
+  },
+  {
+    "task": "fg-documentation",
+    "tool": "Tirion CLI",
+    "provider": "openai_codex",
+    "model": "gpt-6.1-sol",
+    "start": "2026-12-22T02:55:07.693Z",
+    "end": "2026-12-22T02:55:56.018Z",
+    "exit": 0
+  }
+]

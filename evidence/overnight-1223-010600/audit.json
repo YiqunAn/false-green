@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "warnings": [],
+  "session": 1,
+  "status": "complete",
+  "model": "qwen3.5:9b",
+  "startedAt": "2026-12-22T17:06:14.215Z",
+  "endedAt": "2026-12-22T23:08:14.774Z",
+  "targetMs": 21720000,
+  "elapsedMs": 21720559,
+  "reportedMs": 21720558,
+  "tasks": {
+    "started": 20647,
+    "completed": 20647,
+    "verified": 19886,
+    "review": 732,
+    "error": 29,
+    "checked": 21995,
+    "productive": 20618
+  },
+  "models": {
+    "started": 42642,
+    "succeeded": 42613,
+    "failed": 29,
+    "roles": [
+      "Analyst",
+      "Engineer"
+    ]
+  },
+  "longestGapsMs": {
+    "coreEvents": 6283,
+    "checkedTask": 6884,
+    "modelSuccess": 7233
+  },
+  "hourly": [
+    {
+      "hour": 1,
+      "completed": 3252,
+      "checked": 3450,
+      "modelOK": 6700,
+      "modelFailed": 2
+    },
+    {
+      "hour": 2,
+      "completed": 3393,
+      "checked": 3620,
+      "modelOK": 7010,
+      "modelFailed": 4
+    },
+    {
+      "hour": 3,
+      "completed": 3462,
+      "checked": 3716,
+      "modelOK": 7175,
+      "modelFailed": 2
+    },
+    {
+      "hour": 4,
+      "completed": 3507,
+      "checked": 3735,
+      "modelOK": 7236,
+      "modelFailed": 6
+    },
+    {
+      "hour": 5,
+      "completed": 3450,
+      "checked": 3657,
+      "modelOK": 7101,
+      "modelFailed": 6
+    },
+    {
+      "hour": 6,
+      "completed": 3464,
+      "checked": 3690,
+      "modelOK": 7146,
+      "modelFailed": 9
+    },
+    {
+      "hour": 7,
+      "completed": 119,
+      "checked": 127,
+      "modelOK": 245,
+      "modelFailed": 0
+    }
+  ],
+  "risks": [
+    "Review unsuccessful tasks or model calls."
+  ],
+  "note": "Local log checks only. A log cannot prove unattended operation, model identity, genuine work or official eligibility. Risks are advisory, with no required inference frequency."
+}

@@ -4,6 +4,11 @@ A green test suite can miss a boundary bug. False Green changes one operator
 in memory to check whether the tests notice. Two agents propose a missing test.
 The runner checks it against both versions before recommending it for review.
 
+[Review a test](evidence/README.md#trace-the-repair) ·
+[Original run log, gzip](evidence/overnight-1223-010600/shift.jsonl.gz) ·
+[Morning report](evidence/overnight-1223-010600/index.html) ·
+[Tirion development timeline](evidence/tirion-timeline.json)
+
 ## What changed overnight
 
 At **19:47 UTC**, the first proposal for `policy-09036` looked reasonable.
@@ -26,7 +31,16 @@ The runner never merged or edited a test. These are synthetic fault scenarios.
 
 ## Try it without a model
 
-Use a fresh checkout with **Node 24.13.1 or newer**. The last command kills
+Use a fresh checkout with **Node 24.13.1 or newer**. The first two commands
+need no packages, API keys or network. Check the archive and inspect the
+original model replies before installing anything.
+
+```sh
+node scripts/verify-evidence.js
+node scripts/verify-evidence.js --trace policy-09036
+```
+
+For the full suite, install the locked dependencies. The last command kills
 and resumes a real child process in a separate offline scan.
 
 ```sh
@@ -85,6 +99,22 @@ For a local Tirion handoff, set `FALSE_GREEN_TIRION` to the absolute path of
 the executable and `FALSE_GREEN_TIRION_HOME` to a dedicated absolute settings
 directory. In its `config/user-settings.toml`, set the Ollama profile's
 `base_url` to `http://127.0.0.1:15671/api` with authentication source `none`.
+Here is the minimal local configuration used with Tirion 0.6.0.998.
+
+```toml
+[provider_profiles.ollama]
+authentication = { primary = { source = "none" } }
+base_url = "http://127.0.0.1:15671/api"
+num_ctx = 16384
+
+[model_profiles.local]
+provider_profile = "ollama"
+base_model = "qwen3.5:9b"
+
+[roles]
+build = "local"
+```
+
 Append `--tirion` to the pilot with a fresh ID. On every twelfth profile
 starting with the first, the Analyst requests its plan through Tirion in
 offline ask mode. Other calls use the same local model via Ollama's structured
@@ -189,4 +219,7 @@ prompts, setup, integration, tests and Playwright QA, and added the local policy
 runner, local model adapter, replay checks, session report and related tests.
 Omega orchestrates the agent and tool steps. The original `--live` adapter uses
 Tirion through a ChatGPT subscription. The separate overnight team uses a local
-model. Include the actual run's route and log when describing its results.
+model. The [development timeline](evidence/tirion-timeline.json) is a
+sanitized list of 14 earlier Tirion CLI jobs with timestamps and exit codes.
+It omits prompts and session IDs. The [runtime evidence](evidence/README.md)
+separately accounts for which agent calls went through Tirion overnight.
