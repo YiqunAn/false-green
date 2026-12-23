@@ -4,9 +4,9 @@ A green test suite can miss a boundary bug. False Green changes one operator
 in memory to check whether the tests notice. Two agents propose a missing test.
 The runner checks it against both versions before recommending it for review.
 
-[Review a test](evidence/README.md#trace-the-repair) ·
-[Original run log, gzip](evidence/overnight-1223-010600/shift.jsonl.gz) ·
-[Morning report](evidence/overnight-1223-010600/index.html) ·
+[Watch the demo](https://yiqunan.github.io/false-green/) ·
+[Explore the morning report](https://yiqunan.github.io/false-green/report.html#policy-09036) ·
+[Run log](runs/README.md) ·
 [Tirion development timeline](evidence/tirion-timeline.json)
 
 ## What changed overnight
@@ -258,3 +258,5 @@ model. The [development timeline](evidence/tirion-timeline.json) is a
 sanitized list of 14 earlier Tirion CLI jobs with timestamps and exit codes.
 It omits prompts and session IDs. The [runtime evidence](evidence/README.md)
 separately accounts for which agent calls went through Tirion overnight.
+Codex also assisted with the recovery harness, post-run viewer and video.
+The English narration uses the offline Piper LJSpeech voice.
