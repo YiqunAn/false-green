@@ -122,9 +122,13 @@ proposal with one command.
 00:02:10.780 --> 00:02:11.974
 No model required.
 
-00:02:12.670 --> 00:02:15.065
+00:02:12.600 --> 00:02:17.900
+SonarQube Cloud passed on main.
+14 issues fixed in b5d879c.
+
+00:02:18.270 --> 00:02:20.665
 The question to ask in the morning is simple.
 
-00:02:15.065 --> 00:02:17.938
+00:02:20.665 --> 00:02:23.538
 If someone breaks this rule, which test will
 tell you?
