@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:04.326
+There's a bug hiding in these four passing
+tests. Can you spot it?
+
+00:00:05.030 --> 00:00:08.554
+Take the equals sign away. Every test stays
+green.
+
+00:00:08.554 --> 00:00:11.654
+Now a client can give up one retry too soon.
+
+00:00:12.350 --> 00:00:16.134
+False Green asks two Omega agents to find the
+missing test.
+
+00:00:16.134 --> 00:00:19.534
+Watch what happened on one real task from last
+night.
+
+00:00:20.230 --> 00:00:23.609
+The analyst used Tirion to choose a deadline
+check.
+
+00:00:23.609 --> 00:00:27.716
+A retry should still be allowed if it fits the
+budget exactly.
+
+00:00:28.390 --> 00:00:31.049
+On the first try, both versions agreed.
+
+00:00:31.049 --> 00:00:34.936
+The engineer saw the outputs and changed just
+one number.
+
+00:00:35.630 --> 00:00:40.512
+Five hundred milliseconds already used. Two
+hundred and fifty to wait.
+
+00:00:40.512 --> 00:00:43.791
+A hundred for the request. That's 850,
+exactly.
+
+00:00:43.791 --> 00:00:45.883
+Only the broken version stops.
+
+00:00:46.590 --> 00:00:50.384
+Tirion helped build the scanner, recovery
+logic and tests.
+
+00:00:50.384 --> 00:00:55.945
+Here it's turning that verified proposal into
+a regression test, using a local model.
+
+00:00:56.165 --> 00:00:58.744
+The first draft missed the negative control.
+
+00:00:58.744 --> 00:01:03.256
+This revision checks the original, an
+independent calculation, and the fault.
+
+00:01:03.950 --> 00:01:06.679
+After review, all three assertions pass.
+
+00:01:06.679 --> 00:01:10.159
+That one test can now catch two different
+mistakes.
+
+00:01:10.830 --> 00:01:12.426
+Now let's pull the plug.
+
+00:01:12.426 --> 00:01:17.747
+This is a separate four task run, using the
+same Omega workflow and local model.
+
+00:01:17.967 --> 00:01:21.983
+The first result is saved. The worker dies
+during the second task.
+
+00:01:21.983 --> 00:01:23.929
+Watch the process number change.
+
+00:01:24.149 --> 00:01:27.602
+The analyst's answer came back from the
+checkpoint.
+
+00:01:27.602 --> 00:01:32.341
+The interrupted call goes to a human for
+review. No request ran twice.
+
+00:01:33.030 --> 00:01:38.409
+Back to the overnight run. One session, six
+hours and two minutes.
+
+00:01:38.409 --> 00:01:43.706
+19,886 tests were verified against deliberate
+faults in a sample.
+
+00:01:44.390 --> 00:01:46.560
+645 needed a second try.
+
+00:01:46.560 --> 00:01:51.261
+These numbers count test cases, not real world
+bugs.
+
+00:01:51.950 --> 00:01:57.491
+Here's the review queue. 732 unresolved cases,
+and 29 failed calls.
+
+00:01:57.491 --> 00:02:02.867
+Start with deadlines. They account for half
+the unresolved cases.
+
+00:02:03.550 --> 00:02:06.270
+Open any task to see the original events.
+
+00:02:06.270 --> 00:02:10.780
+You can download the log, or replay every
+proposal with one command.
+
+00:02:10.780 --> 00:02:11.974
+No model required.
+
+00:02:12.670 --> 00:02:15.065
+The question to ask in the morning is simple.
+
+00:02:15.065 --> 00:02:17.938
+If someone breaks this rule, which test will
+tell you?
