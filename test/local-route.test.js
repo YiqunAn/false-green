@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { askLocal, checkModel, digest, model } from '../src/shift-provider.js';
+import { askLocal, checkModel, digest, model, tirionContent } from '../src/shift-provider.js';
+
+test('Tirion unwraps complete JSON fences and preserves incomplete replies for rejection', () => {
+  const body = '{"target":"deadline"}';
+  assert.equal(tirionContent('```JSON\n' + body + '\n```'), body);
+  assert.equal(tirionContent('```\n' + body + '\n```'), body);
+  assert.equal(tirionContent(' ' + body + ' '), body);
+  assert.equal(tirionContent('```' + body), '```' + body);
+  assert.equal(tirionContent(body + ' '.repeat(100000) + 'x').length, body.length + 100001);
+});
 
 test('pinned model and JSON request stay on the single local endpoint', async t => {
   const calls = [];

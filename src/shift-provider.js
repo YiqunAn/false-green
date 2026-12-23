@@ -5,8 +5,9 @@ import { tmpdir } from 'node:os';
 
 export const model = 'qwen3.5:9b';
 export const digest = '56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90';
-const host = '127.0.0.1:15671';
-const origin = 'http://' + host;
+// Ollama listens only on loopback. Never accept a remote endpoint or redirect.
+const origin = 'http://127.0.0.1:15671';
+const host = new URL(origin).host;
 export async function localRequest(name, body, timeout = 90000) {
   if (!['tags','chat','ps'].includes(name)) throw new Error('Unknown local route');
   const response = await fetch(origin + '/api/' + name, {
@@ -48,6 +49,12 @@ export function tirionEnv(scratch) {
     GIT_CONFIG_NOSYSTEM:'1', GIT_TERMINAL_PROMPT:'0' };
 }
 
+export function tirionContent(text) {
+  const body = text.trim();
+  if (!body.startsWith('```') || !body.endsWith('```')) return body;
+  return body.slice(3,-3).replace(/^json/i, '').trim();
+}
+
 // No repository access, generated programs, shell tools, credentials or hosted fallback.
 export async function askTirionLocal(prompt) {
   const binary = process.env.FALSE_GREEN_TIRION;
@@ -78,7 +85,7 @@ export async function askTirionLocal(prompt) {
         const reply = JSON.parse(out);
         if (reply.provider !== 'ollama' || typeof reply.final_text !== 'string' ||
             (reply.outcome?.status && reply.outcome.status !== 'completed')) return fail();
-        accept(reply.final_text.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
+        accept(tirionContent(reply.final_text));
       } catch {fail();}
     });
     child.stdin.end(prompt + '\nGive only the JSON object. No markdown or tool calls.\n');

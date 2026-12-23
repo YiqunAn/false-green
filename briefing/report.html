@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASH; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
 <title>False Green · Morning report</title>
 <style><!--STYLE--></style>
 </head>
@@ -44,7 +44,7 @@
   </div>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
-  <div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close">Close</button></div>
+  <div class="dialogTop"><h2 id="dialogTitle">Run details</h2><button id="close">Close</button></div>
   <div id="content"></div>
 </dialog>
 <script id="data" type="application/json">/*SUMMARY*/</script>

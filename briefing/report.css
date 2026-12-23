@@ -67,11 +67,11 @@ article{padding:20px 32px 21px}
 .eq .budget{margin-left:auto;text-align:right;align-self:end}
 .budget b{color:#23613b;font-size:21px;letter-spacing:-.02em}
 .budget.over b{color:#865615}
-.scale{display:flex;height:10px;background:#e0e5da;border-radius:2px;position:relative;margin:13px 0 10px}
-.scale i{background:var(--forest);border-radius:2px}
-.scale i+i{background:#62a365;border-left:2px solid var(--paper)}
-.scale i+i+i{background:#c9eb5e}
-.scale em{position:absolute;border-right:2px solid var(--ink);top:-4px;bottom:-4px;transform:translateX(-2px)}
+.scale{display:block;width:100%;height:10px;background:#e0e5da;border-radius:2px;overflow:visible;margin:13px 0 10px}
+.scale rect{fill:var(--forest);stroke:var(--paper);stroke-width:1px}
+.scale rect+rect{fill:#62a365}
+.scale rect+rect+rect{fill:#c9eb5e}
+.scale line{stroke:var(--ink);stroke-width:2px;transform:translateX(-1px)}
 .parameters,.source,footer,summary{font-size:14px;color:var(--muted)}
 table{border-collapse:collapse;width:100%;text-align:left}
 th,td{font-size:16px;border-bottom:1px solid var(--line);padding:9px 10px}

@@ -27,7 +27,8 @@ function checkContent(raw, shape) {
   if (typeof raw !== 'string' || raw.length > 4096) throw new Error('Invalid answer');
   const data = JSON.parse(raw);
   if (!data || typeof data !== 'object' || Array.isArray(data) ||
-      Object.keys(data).sort().join() !== [...shape.required].sort().join()) throw new Error('Wrong keys');
+      Object.keys(data).length !== shape.required.length ||
+      !shape.required.every(key => Object.hasOwn(data, key))) throw new Error('Wrong keys');
   for (const [key,rule] of Object.entries(shape.properties)) {
     const value = data[key];
     if (rule.enum && !rule.enum.includes(value)) throw new Error('Unknown target');

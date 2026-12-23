@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const compareIds = (a, b) => a.localeCompare(b);
 const initialStep = id => `crew:${encodeURIComponent(id)}:initial`;
 const lineFor = e => `${e.seq} ${e.type}${e.mutantId ? ` ${e.mutantId}` : ''}${e.step ? ` ${e.step}` : ''}${e.role ? ` ${e.role}` : ''}${e.status ? ` ${e.status}` : ''}`;
 
@@ -70,7 +71,7 @@ export function checkProof(before, after, trigger) {
   assert.equal(after.events.filter(e => e.type === 'run.finished').length, 1);
   assert.equal(after.events.at(-1).type, 'run.finished');
   assert.equal(after.events.at(-1).status, 'complete');
-  assert.deepEqual(after.results.map(r => r.id).sort(), [...ids].sort(), 'Missing or extra results');
+  assert.deepEqual(after.results.map(r => r.id).sort(compareIds), [...ids].sort(compareIds), 'Missing or extra results');
   for (const id of ids) {
     const events = after.events.filter(e => e.mutantId === id);
     const finished = events.filter(e => e.type === 'mutation.finished');
@@ -89,8 +90,8 @@ export function checkProof(before, after, trigger) {
       assert.equal(events.filter(e => e.type === 'mutation.cache').length, 0);
     }
   }
-  const beforeFinished = before.events.filter(e => e.type === 'mutation.finished').map(e => e.mutantId).sort();
-  assert.deepEqual(beforeFinished, [...completed].sort());
+  const beforeFinished = before.events.filter(e => e.type === 'mutation.finished').map(e => e.mutantId).sort(compareIds);
+  assert.deepEqual(beforeFinished, [...completed].sort(compareIds));
   return { completed, unfinished: trigger.mutantId, ids, events: after.events.length, modelCalls: after.calls };
 }
 

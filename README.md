@@ -9,6 +9,13 @@ The runner checks it against both versions before recommending it for review.
 [Run log](runs/README.md) ·
 [Tirion development timeline](evidence/tirion-timeline.json)
 
+[SonarQube Cloud on main](https://sonarcloud.io/project/overview?id=YiqunAn_false-green)
+checks the current checkout. The [recorded runner at 630a5bf](https://github.com/YiqunAn/false-green/tree/630a5bf)
+preserves the exact source fingerprint from the overnight run. After that
+run, the first SonarQube analysis prompted stricter file selection for the
+replay CLI and simpler handling of fenced local replies. Use a fresh ID
+when starting from updated source. The published event bytes are unchanged.
+
 ## What changed overnight
 
 At **19:47 UTC**, the first proposal for `policy-09036` looked reasonable.

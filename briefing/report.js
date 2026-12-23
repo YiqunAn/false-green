@@ -76,7 +76,12 @@ function budget(row, p) {
       ${amounts.map((v,i) => `${i ? '<span>'+(i === 3 ? '=' : '+')+'</span>' : ''}<div><b>${num(v)}</b><small>${parts[i]}</small></div>`).join('')}
       <div class="budget${delta < 0 ? ' over' : ''}"><b>${tag}</b><small>Budget ${num(p.budget)} ms</small></div>
     </div>
-    <div class="scale" aria-hidden="true"><i style="width:${percent(elapsed)}"></i><i style="width:${percent(wait)}"></i><i style="width:${percent(p.reserve)}"></i><em style="left:${percent(p.budget)}"></em></div>
+    <svg class="scale" aria-hidden="true">
+      <rect width="${percent(elapsed)}" height="100%"/>
+      <rect x="${percent(elapsed)}" width="${percent(wait)}" height="100%"/>
+      <rect x="${percent(elapsed+wait)}" width="${percent(p.reserve)}" height="100%"/>
+      <line x1="${percent(p.budget)}" x2="${percent(p.budget)}" y1="-4" y2="14"/>
+    </svg>
     <div class="parameters">${row.attempt === 2 ? 'Revision' : 'First test'} · Attempt ${attempt} of ${p.limit} · Base ${num(p.base)} ms · Cap ${num(p.cap)} ms · Hint ${num(hint)} ms</div>
   </section>`;
 }
@@ -191,8 +196,8 @@ async function load() {
     if (e.type === 'task.start') start = e.seq;
     if (e.type === 'task.end') tasks.push({...e,start});
   }
-  for (const [,count,test] of Object.values(groups)) {
-    if (tasks.filter(test).length !== count) throw Error('Incorrect totals');
+  for (const [,count,matches] of Object.values(groups)) {
+    if (tasks.filter(task => matches(task)).length !== count) throw Error('Incorrect totals');
   }
   wire();
   get('details').disabled = get('download').disabled = false;

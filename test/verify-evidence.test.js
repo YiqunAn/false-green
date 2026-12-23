@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { readRun } from '../scripts/replay-shift.js';
 import {sessionClock, verifyEvidence} from '../scripts/verify-evidence.js';
+
+test('CLI replay selects a known, direct child of the project runs directory', () => {
+  const folder = fileURLToPath(new URL('../runs/overnight-1223-010600', import.meta.url));
+  const lines = readRun(folder);
+  assert.equal(lines.length, 148575);
+  assert.equal(JSON.parse(lines[0]).config.id, 'overnight-1223-010600');
+  assert.throws(() => readRun(fileURLToPath(new URL('../evidence', import.meta.url))), /under runs/);
+  assert.throws(() => readRun(folder + '/shift.jsonl'), /under runs/);
+});
 
 test('archived session replays every proposal and preserves the exact-fit repair', () => {
   const {eventCount, summary, audit, rows} = verifyEvidence('policy-09036');

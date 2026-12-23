@@ -25,7 +25,7 @@ function object(raw) {
 
 function candidate(raw, arity) {
   const value = object(raw);
-  if (Object.keys(value).sort().join(',') !== 'args,expected' || !Array.isArray(value.args) ||
+  if (Object.keys(value).length !== 2 || !Object.hasOwn(value, 'expected') || !Array.isArray(value.args) ||
       value.args.length !== arity || !value.args.every(n => Number.isInteger(n) && n >= 0 && n <= 1000000) ||
       !(typeof value.expected === 'boolean' || (typeof value.expected === 'number' && Number.isFinite(value.expected)))) {
     throw new Error('Invalid proposed case');

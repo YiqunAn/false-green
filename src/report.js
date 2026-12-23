@@ -3,7 +3,7 @@ import { styles, script } from './report-assets.js';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const json = value => value === undefined ? 'Not recorded' : JSON.stringify(value, null, 2) ?? 'Not recorded';
 const date = value => {
-  const parsed = value == null ? NaN : Date.parse(value);
+  const parsed = value == null ? Number.NaN : Date.parse(value);
   return Number.isFinite(parsed) ? new Date(parsed).toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC') : 'Not recorded';
 };
 const conclusive = evaluation => evaluation?.baselinePassed === true && ['killed', 'survived'].includes(evaluation.status);
@@ -89,7 +89,7 @@ export function renderReport(summary = {}) {
   const total = Number.isInteger(summary.total) && summary.total >= 0 ? summary.total : results.length;
   const unreported = Math.max(0, total - results.length);
   const start = Date.parse(summary.startedAt);
-  const end = summary.finishedAt == null ? NaN : Date.parse(summary.finishedAt);
+  const end = summary.finishedAt == null ? Number.NaN : Date.parse(summary.finishedAt);
   const duration = Number.isFinite(start) && Number.isFinite(end) && end >= start ? `${((end - start) / 1000).toFixed(1)} s` : summary.finishedAt == null ? 'In progress · duration pending' : 'Not available';
   const statuses = ['verified', 'review', 'detected', 'open', 'error'];
   const other = results.filter(record => !statuses.includes(record.disposition)).length;

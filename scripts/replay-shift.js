@@ -1,6 +1,6 @@
 // Offline proof for review. Does not load models, run input code or write files.
 import { strict as assert } from 'node:assert';
-import { readFileSync } from 'node:fs';
+import { readFileSync, lstatSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { profile, validateProposal, screening } from '../src/shift-policy.js';
@@ -67,8 +67,21 @@ export function replay(events) {
     completed:done.size,verified,review,errors,revisions,reviewOnly:true,examples:[...samples.values()]};
 }
 
+export function readRun(directory) {
+  const runs = fileURLToPath(new URL('../runs', import.meta.url));
+  if (!lstatSync(runs).isDirectory()) throw new Error('Expected local runs directory');
+  const selected = resolve(directory);
+  const run = readdirSync(runs, {withFileTypes:true}).find(entry =>
+    entry.isDirectory() && join(runs, entry.name) === selected);
+  if (!run) throw new Error('Choose one existing directory directly under runs/');
+  const file = join(runs, run.name, 'shift.jsonl');
+  const info = lstatSync(file);
+  if (!info.isFile() || info.nlink !== 1) throw new Error('Expected regular shift log');
+  return readFileSync(file, 'utf8').trim().split(/\r?\n/);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const lines=readFileSync(join(process.argv[2],'shift.jsonl'),'utf8').trim().split(/\r?\n/);
+  const lines=readRun(process.argv[2]);
   const results=replay(lines.map(line=>JSON.parse(line)));
   console.log(JSON.stringify(results,null,2));
   if (!results.verified) process.exitCode=2;

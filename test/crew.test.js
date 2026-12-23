@@ -6,7 +6,6 @@ import { discover } from '../src/engine.js';
 
 const mutant = discover().find(item => item.exportName === 'retryEligible' &&
   item.original === '<=' && item.replacement === '<');
-assert.ok(mutant, 'trusted retryEligible boundary mutation must exist');
 
 function cache(initial = { status: 'survived', baselinePassed: true, failedCase: null }) {
   const saved = new Map([[`crew:${encodeURIComponent(mutant.id)}:initial`, initial]]);
@@ -17,6 +16,7 @@ function cache(initial = { status: 'survived', baselinePassed: true, failedCase:
 }
 
 test('offline workflow evaluates the real mutation', async () => {
+  assert.ok(mutant, 'trusted retryEligible boundary mutation must exist');
   const result = await runCrew(mutant, { step: async (_key, work) => work() });
   assert.equal(result.initial.baselinePassed, true);
   assert.equal(result.initial.status, 'survived');
